@@ -8,6 +8,7 @@ My advent of code projects
 | 2023 | Fortran  |
 | 2024 | Rust     |
 | 2025 | Julia    |
+| 2026 | Python   |
 
 ## Future Languages
 Planning to write future and previous years in the following languages, one
@@ -16,7 +17,6 @@ language per year
 ### For sure
 - C++
 - Typst (lol)
-- Python 
 - Bash
 - Zig
 
@@ -85,3 +85,9 @@ using:
 ./main.jl 1 # enter the day number
 ```
 
+## 2026
+The 2026 Python code has a `main.py` script to run the program. Run the project
+using:
+```bash
+./main.py 1 # enter the day number
+```
