@@ -57,7 +57,7 @@ def get_aoc_data(day: int) -> str | None:
     if not response.ok:
         return None
 
-    return str(response.content)
+    return response.content.decode()
 
 
 def run_day(day: int, data: str) -> tuple[str | None, str | None]:
