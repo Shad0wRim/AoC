@@ -4,37 +4,29 @@ from collections.abc import Iterator
 def day04(data: str):
     barcodes = data.splitlines()
     part1 = 0
-    for code in barcodes:
-        code = [c for c in code]
-        for window_size in range(1, len(code) + 1):
-            pattern_found = True
-            instructions = ["?"] * window_size
+    for barcode in barcodes:
+        part1 += len(generate_instructions(barcode))
 
-            for barcode_window in windows(code, window_size):
-                if not windows_match(barcode_window, instructions):
-                    pattern_found = False
-                    break
+    barcode = "".join(barcodes)
+    part2 = len(generate_instructions(barcode))
 
-            if pattern_found:
-                part1 += window_size
-                break
+    return part1, part2
 
-    part2 = 0
-    code = [c for c in data if c != "\n"]
-    for window_size in range(1, len(code) + 1):
+
+def generate_instructions(barcode: str) -> list[str]:
+    code_list = [c for c in barcode]
+    for window_size in range(1, len(barcode) + 1):
         pattern_found = True
         instructions = ["?"] * window_size
 
-        for barcode_window in windows(code, window_size):
+        for barcode_window in windows(code_list, window_size):
             if not windows_match(barcode_window, instructions):
                 pattern_found = False
                 break
-
         if pattern_found:
-            part2 = window_size
             break
 
-    return part1, part2
+    return instructions
 
 
 def windows(data: list[str], size: int) -> Iterator[list[str]]:
